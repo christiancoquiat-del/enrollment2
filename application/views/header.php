@@ -1,4 +1,4 @@
-<?php
+    <?php
 /**
  * EVSU Enrollment System - Global Header
  * Theme: Orange, Red, Black, White
@@ -47,14 +47,14 @@
         .site-header {
             width: 100%;
             height: var(--header-height);
-            background: linear-gradient(135deg, #1b1f2a 0%, #232a38 45%, #2d3445 100%);
+            background: linear-gradient(135deg, #991b1b 0%, #f97316 50%, #dc2626 100%);
             position: fixed;
             top: 0;
             left: 0;
             z-index: 1000;
             display: flex;
             align-items: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            box-shadow: 0 10px 25px rgba(153,27,27,0.35);
             border-bottom: 1px solid rgba(255,255,255,0.1);
             border-radius: 0 0 14px 14px;
         }
@@ -132,7 +132,8 @@
 
         .nav-item:hover {
             color: #fff;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
         }
 
         .btn-register {

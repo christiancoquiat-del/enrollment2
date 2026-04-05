@@ -12,8 +12,17 @@ class Admin extends CI_Controller {
         }
     }
 	public function dashboard() {
-        $this->load->view('Admin/header');
-        $this->load->view('Admin/dashboard');
+        // Safe stats using direct DB queries
+        $data['total_users'] = $this->db->count_all_results('users');
+        $data['total_students'] = $this->db->where('role', 'STUDENT')->count_all_results('users');
+        $data['total_enrollments'] = $this->db->count_all_results('enrollments');
+        $data['total_courses'] = $this->db->count_all_results('courses');
+        $data['recent_activities'] = $this->db->order_by('created_at', 'DESC')->limit(5)->get('user_activity_logs')->result();
+
+        $data['user'] = $this->session->userdata();
+
+        $this->load->view('Admin/header', $data);
+        $this->load->view('Admin/dashboard', $data);
     }
     public function logout() {
         $this->session->unset_userdata('user_id');

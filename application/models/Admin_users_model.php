@@ -1,123 +1,145 @@
 <?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
 class Admin_users_model extends CI_Model {
+    
+    public function __construct() {
+        parent::__construct();
+    }
+    
     public function get_all_users() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get('users')->result();
     }
+    
     public function insert_user($data) {
         return $this->db->insert('users', $data);
     }
+    
     public function delete_user($id) {
-        return $this->db->delete('users', ['id' => $id]);
+        $this->db->where('id', $id);
+        return $this->db->delete('users');
     }
+    
     public function get_all_admissions() {
-        return $this->db->get('admission')->result();
+        return $this->db->get('admissions')->result();
     }
+    
     public function get_all_courses() {
-        return $this->db->get('course')->result();
+        $this->db->order_by('code', 'ASC');
+        return $this->db->get('courses')->result();
     }
+    
     public function get_course($code) {
-        return $this->db->get_where('course', ['code' => $code])->row();
+        $this->db->where('code', $code);
+        return $this->db->get('courses')->row();
     }
+    
     public function insert_course($data) {
-        return $this->db->insert('course', $data);
+        return $this->db->insert('courses', $data);
     }
+    
     public function update_course($code, $data) {
-        return $this->db->update('course', $data, ['code' => $code]);
+        $this->db->where('code', $code);
+        return $this->db->update('courses', $data);
     }
-    public function delete_course($code) {
-        return $this->db->delete('course', ['code' => $code]);
+    
+    public function delete_course($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('courses');
     }
+    
     public function get_all_enrollments() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get('enrollments')->result();
     }
-    public function get_enrollment($id) {
-        return $this->db->get_where('enrollments', ['id' => $id])->row();
-    }
-    public function insert_enrollment($data) {
-        return $this->db->insert('enrollments', $data);
-    }
-    public function update_enrollment($id, $data) {
-        return $this->db->update('enrollments', $data, ['id' => $id]);
-    }
-    public function delete_enrollment($id) {
-        return $this->db->delete('enrollments', ['id' => $id]);
-    }
+    
     public function get_students() {
-        return $this->db->get_where('users', ['role' => 'STUDENT'])->result();
+        $this->db->where('role', 'STUDENT');
+        return $this->db->get('users')->result();
     }
+    
     public function get_school_years() {
         return $this->db->get('school_year')->result();
     }
+    
+    public function get_enrollment($id) {
+        $this->db->where('id', $id);
+        return $this->db->get('enrollments')->row();
+    }
+    
+    public function insert_enrollment($data) {
+        return $this->db->insert('enrollments', $data);
+    }
+    
+    public function update_enrollment($id, $data) {
+        $this->db->where('id', $id);
+        return $this->db->update('enrollments', $data);
+    }
+    
+    public function delete_enrollment($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('enrollments');
+    }
+    
     public function get_student_payments() {
-        $this->db->select('payments.*, users.fullname, fees.fee_name, school_year.start_year, school_year.end_year, school_year.semester');
-        $this->db->from('payments');
-        $this->db->join('users', 'users.id = payments.user_id');
-        $this->db->join('fees', 'fees.fee_id = payments.fee_id');
-        $this->db->join('school_year', 'school_year.id = payments.school_year_id', 'left');
-        $this->db->where('users.role', 'STUDENT');
+        $this->db->select('p.*, u.fullname');
+        $this->db->from('payments p');
+        $this->db->join('users u', 'p.student_id = u.id');
+        $this->db->order_by('p.created_at', 'DESC');
         return $this->db->get()->result();
     }
+    
     public function get_instructor_assignments() {
-        $this->db->select('
-            instructor_assignment.*,
-            users.fullname,
-            course.description,
-            school_year.start_year,
-            school_year.end_year,
-            school_year.semester
-        ');
-        $this->db->from('instructor_assignment');
-        $this->db->join('users', 'users.id = instructor_assignment.user_id');
-        $this->db->join('course', 'course.code = instructor_assignment.course_code');
-        $this->db->join('school_year', 'school_year.id = instructor_assignment.school_year_id');
+        $this->db->select('ia.*, u.fullname, c.code');
+        $this->db->from('instructor_assignments ia');
+        $this->db->join('users u', 'ia.instructor_id = u.id');
+        $this->db->join('courses c', 'ia.course_id = c.id');
         return $this->db->get()->result();
     }
+    
     public function get_all_notifications() {
-        $this->db->select('notifications.*, users.fullname');
-        $this->db->from('notifications');
-        $this->db->join('users', 'users.id = notifications.student_id');
-        $this->db->order_by('notifications.id', 'DESC');
-        return $this->db->get()->result();
+        $this->db->order_by('created_at', 'DESC');
+        return $this->db->get('notifications')->result();
     }
+    
+    public function delete_notification($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('notifications');
+    }
+    
+    public function mark_as_read($id) {
+        $this->db->where('id', $id);
+        $this->db->update('notifications', ['is_read' => 1]);
+    }
+    
     public function insert_notification($data) {
         return $this->db->insert('notifications', $data);
     }
-    public function delete_notification($id) {
-        return $this->db->delete('notifications', ['id' => $id]);
-    }
-    public function mark_as_read($id) {
-        return $this->db->update('notifications', ['is_read' => 1], ['id' => $id]);
-    }
+    
     public function get_users_by_role($role) {
-        return $this->db->get_where('users', ['role' => $role])->result();
+        $this->db->where('role', $role);
+        return $this->db->get('users')->result();
     }
+    
     public function get_student($id) {
-        return $this->db->get_where('users', ['id' => $id])->row(); // object
+        $this->db->where('id', $id);
+        return $this->db->get('users')->row();
     }
+    
     public function get_current_fhe($student_id) {
-        return $this->db->get_where('fhe_submissions', [
-            'user_id' => $student_id,
-            'status' => 'PENDING'
-        ])->row();
+        // Placeholder - implement based on DB structure
+        return [];
     }
+    
     public function get_previous_fhe($student_id) {
-        $this->db->where('user_id', $student_id);
-        $this->db->where('status !=', 'PENDING');
-        $this->db->order_by('school_year_id', 'DESC');
-
-        return $this->db->get('fhe_submissions')->result();
+        // Placeholder - implement based on DB structure
+        return [];
     }
+    
     public function get_total_fhe_amount($student_id, $school_year_id) {
-        $this->db->select_sum('amount_paid');
-        $this->db->from('payments');
-        $this->db->where([
-            'user_id' => $student_id,
-            'school_year_id' => $school_year_id,
-            'payment_method' => 'FHE',
-            'payment_status' => 'PAID'
-        ]);
-
-        $query = $this->db->get()->row();
-        return $query->amount_paid ?? 0;
+        // Placeholder
+        return 0;
     }
 }
+

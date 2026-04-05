@@ -97,7 +97,7 @@
         font-size: 0.82rem;
         font-weight: 700;
         cursor: pointer;
-        color: #4b5563;
+        color: red;
         transition: 0.2s ease;
         display: inline-flex;
         align-items: center;

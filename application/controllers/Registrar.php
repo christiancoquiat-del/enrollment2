@@ -4,9 +4,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Registrar extends CI_Controller {
     public function __construct() {
         parent::__construct();
+        $this->load->database();
+        $this->load->library('session');
         $this->load->model('Users');
         $this->load->model('Admission');
-		$this->load->library('session');
         $this->load->model('Course_model');
         $this->load->model('Enrollment');
     }
@@ -102,15 +103,16 @@ class Registrar extends CI_Controller {
     }
 
 	public function dashboard() {
-        $this->load->view('registrar/header');
+        if (!$this->session->userdata('user_id') || $this->session->userdata('role') !== 'REGISTRAR') {
+            redirect('welcome/login');
+            return;
+        }
+        $data['user_name'] = $this->session->userdata('username');
+        $this->load->view('registrar/header', $data);
         $this->load->view('registrar/dashboard');
     }
-    public function logout() {
-        $this->session->unset_userdata('user_id');
-        $this->session->unset_userdata('username');
-        $this->session->unset_userdata('email');
-        $this->session->unset_userdata('role');
-        $this->session->set_flashdata("error", 'Successfully logged out.');
+	public function logout() {
+        $this->session->sess_destroy();
         redirect('welcome/login');
     }
     public function clearance() {
@@ -128,12 +130,8 @@ class Registrar extends CI_Controller {
         } else {
             $data['message'] = null;
         }
-        $this->db->select('users.id, users.fullname, enrollments.id as enrollment_id');
-        $this->db->from('users');
-        $this->db->join('enrollments', 'enrollments.student_id = users.id');
-        $this->db->where('users.role', 'STUDENT');
-        $this->db->where('enrollments.is_accepted', 1);
-        $this->db->where('enrollments.school_year_id', $school_year->id);
+        // Get students with enrollments for active SY
+        $data['school_year'] = $school_year;
         $assignedStudentIds = $this->get_assigned_student_ids();
         if (empty($assignedStudentIds)) {
             $data['students'] = [];
@@ -143,51 +141,51 @@ class Registrar extends CI_Controller {
             $this->load->view('registrar/sign_clearance', $data);
             return;
         }
-        $this->db->where_in('users.id', $assignedStudentIds);
-        $students = $this->db->get()->result();
-        $data['students'] = $students;
-        $clearances = $this->db
-            ->where('type', 'FACULTY')
-            ->where('has_signed', 1)
-            ->get('clearance')
-            ->result();
-        $signedEnrollments = [];
-        foreach ($clearances as $c) {
-            $signedEnrollments[$c->enrollment_id] = true;
-        }
-        $signedStudents = [];
-        foreach ($students as $student) {
-            if (isset($signedEnrollments[$student->enrollment_id])) {
-                $signedStudents[$student->id] = true;
-            }
-        }
-        $data['signed'] = $signedStudents;
-        // Display per-student prerequisite basis for registrar signing
-        $basis = [];
-        foreach ($students as $student) {
-            $enrollmentIds = $this->db->select('id')
-                ->where('student_id', $student->id)
-                ->get('enrollments')
-                ->result_array();
-            $ids = array_column($enrollmentIds, 'id');
-            if (empty($ids)) {
-                $basis[$student->id] = ['faculty_signed' => false, 'cashier_signed' => false, 'ready' => false];
-                continue;
-            }
 
-            $facultyCount = $this->db->where_in('enrollment_id', $ids)->where('type', 'FACULTY')->where('has_signed', 1)->count_all_results('clearance');
-            $cashierCount = $this->db->where_in('enrollment_id', $ids)->where('type', 'CASHIER')->where('has_signed', 1)->count_all_results('clearance');
-            $required = count($ids);
-            $facultyOk = ($facultyCount >= $required);
-            $cashierOk = ($cashierCount >= $required);
-            $basis[$student->id] = [
-                'faculty_signed' => $facultyOk,
-                'cashier_signed' => $cashierOk,
-                'ready' => ($facultyOk && $cashierOk)
-            ];
+        // Single efficient query for students + enrollments + clearance status
+        $data['students'] = $this->db
+            ->select('u.id, u.fullname, e.id as enrollment_id, e.course_code, c.type, c.has_signed')
+            ->from('users u')
+            ->join('enrollments e', 'e.student_id = u.id AND e.school_year_id = ' . $school_year->id . ' AND e.is_accepted = 1', 'inner')
+            ->join('clearance c', 'c.enrollment_id = e.id', 'left')
+            ->where_in('u.id', $assignedStudentIds)
+            ->where('u.role', 'STUDENT')
+            ->get()
+            ->result();
+
+        if (empty($data['students'])) {
+            $data['signed'] = [];
+            $data['assignment_notice'] = 'No assigned students with accepted enrollments for this SY.';
+            $this->load->view('registrar/header');
+            $this->load->view('registrar/sign_clearance', $data);
+            return;
         }
-        $data['clearance_basis'] = $basis;
+
+        // Group by student and calculate basis
+        $grouped = [];
+        $signedStudents = [];
+        foreach ($data['students'] as $row) {
+            $studentId = $row->id;
+            if (!isset($grouped[$studentId])) {
+                $grouped[$studentId] = [
+                    'fullname' => $row->fullname,
+                    'faculty_complete' => 0,
+                    'cashier_complete' => 0,
+                    'total_enrollments' => 0,
+                    'enrollments' => []
+                ];
+            }
+            $grouped[$studentId]['enrollments'][] = $row;
+            $grouped[$studentId]['total_enrollments']++;
+            if ($row->type == 'FACULTY' && $row->has_signed) $grouped[$studentId]['faculty_complete']++;
+            if ($row->type == 'CASHIER' && $row->has_signed) $grouped[$studentId]['cashier_complete']++;
+            if ($row->type == 'REGISTRAR' && $row->has_signed) $signedStudents[$studentId] = true;
+        }
+
+        $data['students_grouped'] = array_values($grouped);
+        $data['signed'] = $signedStudents;
         $data['assignment_notice'] = null;
+
         $this->load->view('registrar/header');
         $this->load->view('registrar/sign_clearance', $data);
     }
@@ -249,6 +247,21 @@ class Registrar extends CI_Controller {
             }
         }
         echo json_encode(['status' => 'success']);
+    }
+
+    /**
+     * Display pending admissions assigned to this registrar
+     */
+    public function pending_assigned_admissions() {
+        $registrar_id = $this->session->userdata('user_id');
+        if (!$registrar_id) {
+            redirect('welcome/login');
+            return;
+        }
+
+        $data['pending_admissions'] = $this->Admission->get_pending_assigned_admissions($registrar_id);
+        $this->load->view('registrar/header');
+        $this->load->view('registrar/pending_admissions', $data);
     }
     public function admission_check() {
         $data['admissions'] = $this->Admission->get_all_admissions();

@@ -263,7 +263,10 @@ class Welcome extends CI_Controller {
 				switch($user->role){
 					case 'STUDENT': redirect('student/dashboard'); break;
 					case 'INSTRUCTOR': redirect('instructor/dashboard'); break;
-					case 'REGISTRAR': redirect('registrar/dashboard'); break;
+					case 'REGISTRAR': 
+						$this->session->set_flashdata('success', 'Welcome to Registrar Portal!');
+						redirect('registrar/dashboard'); 
+						break;
 					case 'LIBRARIAN': redirect('librarian/dashboard'); break;
 					case 'FACULTY': redirect('faculty/dashboard'); break;
 					case 'ADMIN': redirect('admin/dashboard'); break;

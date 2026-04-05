@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 31, 2026 at 09:39 AM
+-- Generation Time: Apr 03, 2026 at 04:13 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -59,7 +59,8 @@ CREATE TABLE `admission` (
 --
 
 INSERT INTO `admission` (`id`, `fullname`, `birthdate`, `contact_number`, `gender`, `email`, `address`, `religion`, `indigenous_identity`, `lrn`, `school_graduated`, `year_graduated`, `good_moral`, `valid_id`, `sh_gwa`, `mother_name`, `father_name`, `school_year_id`, `created_at`, `updated_at`, `is_approved`, `remarks`, `assessment_score`, `assessment_date`) VALUES
-(9, 'Meljam Torrecampo', '2004-01-20', '09123456789', 'Male', 'meljam@gmail.com', 'Dulag, Leyte', 'Roman Catholic', '', '1234567890', 'Leyte National High School', '2023', 'andrea.png', 'andrea2.png', 6.2, 'Meljam', 'Torrecampo', 5, '2026-03-31 05:15:22', '2026-03-31 05:42:49', 1, 'OK! Nice!!!', 4, '2026-03-31');
+(9, 'Meljam Torrecampo', '2004-01-20', '09123456789', 'Male', 'meljam@gmail.com', 'Dulag, Leyte', 'Roman Catholic', '', '1234567890', 'Leyte National High School', '2023', 'andrea.png', 'andrea2.png', 6.2, 'Meljam', 'Torrecampo', 5, '2026-03-31 05:15:22', '2026-03-31 05:42:49', 1, 'OK! Nice!!!', 4, '2026-03-31'),
+(10, 'Meljam', '2000-01-01', '09123456789', 'Male', 'jam@gmail.com', 'Tigbao', 'INC', 'Other', '1234567890', 'Leyte National High School', '2023', '76d191cc-8923-42fc-a896-bcb906228b71.jpeg', 'f4e58686-c811-47cd-956a-d1707f9e5e2c.jpeg', 6.0, 'Melisa', 'James', 5, '2026-04-02 03:45:15', '2026-04-02 03:46:13', 4, NULL, 10, '2026-04-02');
 
 -- --------------------------------------------------------
 
@@ -121,7 +122,17 @@ INSERT INTO `assessment_scores` (`id`, `admission_id`, `question_id`, `selected_
 (77, 9, 7, 'Jose Rizal', 0, '2026-03-31 05:15:44'),
 (78, 9, 8, '8', 1, '2026-03-31 05:15:44'),
 (79, 9, 9, 'Monitor', 0, '2026-03-31 05:15:44'),
-(80, 9, 10, 'Indian Ocean', 0, '2026-03-31 05:15:45');
+(80, 9, 10, 'Indian Ocean', 0, '2026-03-31 05:15:45'),
+(81, 10, 1, 'Manila', 1, '2026-04-02 03:46:13'),
+(82, 10, 2, '11', 1, '2026-04-02 03:46:13'),
+(83, 10, 3, 'Central Processing Unit', 1, '2026-04-02 03:46:13'),
+(84, 10, 4, 'Mars', 1, '2026-04-02 03:46:13'),
+(85, 10, 5, '22', 1, '2026-04-02 03:46:13'),
+(86, 10, 6, 'HTML', 1, '2026-04-02 03:46:13'),
+(87, 10, 7, 'Julian Felipe', 1, '2026-04-02 03:46:13'),
+(88, 10, 8, '8', 1, '2026-04-02 03:46:13'),
+(89, 10, 9, 'Keyboard', 1, '2026-04-02 03:46:13'),
+(90, 10, 10, 'Pacific Ocean', 1, '2026-04-02 03:46:13');
 
 -- --------------------------------------------------------
 
@@ -363,6 +374,31 @@ INSERT INTO `payments` (`payment_id`, `fee_id`, `user_id`, `school_year_id`, `am
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `registrar_alpha_assignments`
+--
+
+CREATE TABLE `registrar_alpha_assignments` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `registrar_user_id` int(11) NOT NULL,
+  `start_letter` char(1) NOT NULL,
+  `end_letter` char(1) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `registrar_alpha_assignments`
+--
+
+INSERT INTO `registrar_alpha_assignments` (`id`, `registrar_user_id`, `start_letter`, `end_letter`, `created_at`) VALUES
+(1, 140, 'A', 'D', '2026-04-03 02:08:30'),
+(2, 140, 'E', 'I', '2026-04-03 02:08:30'),
+(3, 140, 'J', 'M', '2026-04-03 02:08:30'),
+(4, 140, 'N', 'R', '2026-04-03 02:08:30'),
+(5, 140, 'S', 'Z', '2026-04-03 02:08:30');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `school_year`
 --
 
@@ -405,16 +441,16 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `fullname`, `password`, `email`, `role`, `year`, `profile_pic`) VALUES
-(4, '1', '$2y$10$csVOUXT.PQAxpzYq20SdNuJQM744EmkxH1G9YrR1HlR3CN9FA07O.', '1', 'FACULTY', 0, 'default.png'),
-(127, 'Christian Coquiat', '$2y$10$Q6ynG1vedK/GVfcjytFfUe./0W5l.EEyBOp3cJNetIsFpCkSfziAa', 'christian.coquiat@evsu.edu.ph', 'STUDENT', 2, 'user_127_1773898354.png'),
-(135, 'John roque', '$2y$10$csVOUXT.PQAxpzYq20SdNuJQM744EmkxH1G9YrR1HlR3CN9FA07O.', 'jr@gmail.com', 'CASHIER', 0, 'default.png'),
-(136, 'john', '$2y$10$csVOUXT.PQAxpzYq20SdNuJQM744EmkxH1G9YrR1HlR3CN9FA07O.', 'j@gmail.com', 'SSG', 0, 'default.png'),
-(137, 'emman', '$2y$10$csVOUXT.PQAxpzYq20SdNuJQM744EmkxH1G9YrR1HlR3CN9FA07O.', 'e@gmail.com', 'STUDENTORG', 0, 'default.png'),
-(138, 'andrea', '$2y$10$csVOUXT.PQAxpzYq20SdNuJQM744EmkxH1G9YrR1HlR3CN9FA07O.', 'a@gmail.com', 'LIBRARIAN', 0, 'default.png'),
-(139, 'Maricar Juanillo', '$2y$10$RJmNKR6EaTW7EPQNZXEsEeHrr.XOkT3AR0veebh1ts1gSAHnZFvgq', 'm@gmail.com', 'INSTRUCTOR', 0, 'default.png'),
-(140, 'JC', '$2y$10$RJmNKR6EaTW7EPQNZXEsEeHrr.XOkT3AR0veebh1ts1gSAHnZFvgq', 'jc', 'REGISTRAR', 0, 'default.png'),
-(145, 'Admin User', '$2y$10$RJmNKR6EaTW7EPQNZXEsEeHrr.XOkT3AR0veebh1ts1gSAHnZFvgq', 'admin', 'ADMIN', 1, 'default.png'),
-(148, 'Dave Malate', '$2y$10$PxbpvbSYE2W574suEUjYHeYxT6Wo.VdQNeFcudcMn0iQrQ9ch7cfO', 'dave@gmail.com', 'STUDENTORG', 0, 'default.png');
+(4, '1', '1234567890', '1', 'FACULTY', 0, 'default.png'),
+(127, 'Christian Coquiat', '1234567890', 'christian.coquiat@evsu.edu.ph', 'STUDENT', 2, 'user_127_1773898354.png'),
+(135, 'John roque', '1234567890.', 'jr@gmail.com', 'CASHIER', 0, 'default.png'),
+(136, 'john', '1234567890', 'j@gmail.com', 'SSG', 0, 'default.png'),
+(137, 'emman', '1234567890', 'e@gmail.com', 'STUDENTORG', 0, 'default.png'),
+(138, 'andrea', '1234567890', 'a@gmail.com', 'LIBRARIAN', 0, 'default.png'),
+(139, 'Maricar Juanillo', '1234567890', 'm@gmail.com', 'INSTRUCTOR', 0, 'default.png'),
+(140, 'JC', '1234567890', 'jc', 'REGISTRAR', 0, 'default.png'),
+(145, 'Admin User', '1234567890', 'admin', 'ADMIN', 1, 'default.png'),
+(148, 'Dave Malate', '1234567890', 'dave@gmail.com', 'STUDENTORG', 0, 'default.png');
 
 -- --------------------------------------------------------
 
@@ -424,7 +460,7 @@ INSERT INTO `users` (`id`, `fullname`, `password`, `email`, `role`, `year`, `pro
 
 CREATE TABLE `user_activity_logs` (
   `id` int(10) UNSIGNED NOT NULL,
-  `user_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
   `action` varchar(100) NOT NULL,
   `module` varchar(100) DEFAULT NULL,
   `description` text DEFAULT NULL,
@@ -467,7 +503,12 @@ INSERT INTO `user_activity_logs` (`id`, `user_id`, `action`, `module`, `descript
 (25, 4, 'LOGIN', 'AUTH', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"1\"}', 'SUCCESS', '2026-03-31 04:45:58'),
 (26, 4, 'LOGIN', 'AUTH', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"1\"}', 'SUCCESS', '2026-03-31 05:15:58'),
 (27, 140, 'LOGIN', 'AUTH', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"jc\"}', 'SUCCESS', '2026-03-31 05:26:36'),
-(28, 145, 'LOGIN', 'AUTH', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin\"}', 'SUCCESS', '2026-03-31 06:00:47');
+(28, 145, 'LOGIN', 'AUTH', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin\"}', 'SUCCESS', '2026-03-31 06:00:47'),
+(29, NULL, 'LOGIN', 'AUTH', 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin@evsu.eh\"}', 'FAILED', '2026-04-02 14:08:59'),
+(30, NULL, 'LOGIN', 'AUTH', 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin\"}', 'FAILED', '2026-04-02 14:09:07'),
+(31, NULL, 'LOGIN', 'AUTH', 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin@evsu.edu\"}', 'FAILED', '2026-04-02 14:09:51'),
+(32, NULL, 'LOGIN', 'AUTH', 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"meljam.torrecampo@evsu.edu.ph\"}', 'FAILED', '2026-04-02 14:10:24'),
+(33, NULL, 'LOGIN', 'AUTH', 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36', '{\"email\":\"admin@evsu.edu\"}', 'FAILED', '2026-04-02 14:37:39');
 
 --
 -- Indexes for dumped tables
@@ -567,6 +608,13 @@ ALTER TABLE `payments`
   ADD KEY `fk_payment_school_year` (`school_year_id`);
 
 --
+-- Indexes for table `registrar_alpha_assignments`
+--
+ALTER TABLE `registrar_alpha_assignments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_registrar_user` (`registrar_user_id`);
+
+--
 -- Indexes for table `school_year`
 --
 ALTER TABLE `school_year`
@@ -592,7 +640,7 @@ ALTER TABLE `user_activity_logs`
 -- AUTO_INCREMENT for table `admission`
 --
 ALTER TABLE `admission`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `assessment_questions`
@@ -604,7 +652,7 @@ ALTER TABLE `assessment_questions`
 -- AUTO_INCREMENT for table `assessment_scores`
 --
 ALTER TABLE `assessment_scores`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
 
 --
 -- AUTO_INCREMENT for table `clearance`
@@ -655,6 +703,12 @@ ALTER TABLE `payments`
   MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=164;
 
 --
+-- AUTO_INCREMENT for table `registrar_alpha_assignments`
+--
+ALTER TABLE `registrar_alpha_assignments`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `school_year`
 --
 ALTER TABLE `school_year`
@@ -670,7 +724,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `user_activity_logs`
 --
 ALTER TABLE `user_activity_logs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- Constraints for dumped tables
@@ -746,6 +800,12 @@ ALTER TABLE `payments`
   ADD CONSTRAINT `fk_payment_fee` FOREIGN KEY (`fee_id`) REFERENCES `fees` (`fee_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_payment_school_year` FOREIGN KEY (`school_year_id`) REFERENCES `school_year` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_payment_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `registrar_alpha_assignments`
+--
+ALTER TABLE `registrar_alpha_assignments`
+  ADD CONSTRAINT `fk_registrar_alpha_user` FOREIGN KEY (`registrar_user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

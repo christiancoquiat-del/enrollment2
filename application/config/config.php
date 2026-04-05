@@ -23,7 +23,7 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'http://localhost/EVSUDCEnrollmentSystem/';
+$config['base_url'] = 'http://localhost/EVSUDC_Enrollment-System/';
 
 /*
 |--------------------------------------------------------------------------
@@ -225,7 +225,7 @@ $config['allow_get_array'] = TRUE;
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 0;
+$config['log_threshold'] = 1;
 
 /*
 |--------------------------------------------------------------------------
