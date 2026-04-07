@@ -36,3 +36,54 @@
         </div>
     </div>
 </section>
+<div id="registerModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>Notice</h3>
+        <p>
+            FYI: To create a user, make sure that you are an accepted student. 
+            Only verified student records can proceed with account registration.
+        </p>
+
+        <div class="modal-actions">
+            <a href="<?php echo site_url('welcome'); ?>" class="btn-secondary">Back</a>
+            <button id="proceedBtn" class="btn-primary">Proceed</button>
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById('proceedBtn').addEventListener('click', function() {
+        document.getElementById('registerModal').classList.add('hidden');
+    });
+</script>
+<style>
+    .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+</style>

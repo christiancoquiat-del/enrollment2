@@ -1,4 +1,4 @@
-    <?php
+<?php
 /**
  * EVSU Enrollment System - Global Header
  * Theme: Orange, Red, Black, White
@@ -132,8 +132,7 @@
 
         .nav-item:hover {
             color: #fff;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .btn-register {
@@ -192,7 +191,7 @@
         }
 
         .page-hero {
-            background: linear-gradient(135deg, #111827 0%, #1f2937 45%, #b91c1c 100%);
+            background: linear-gradient(135deg, #991b1b 0%, #f97316 50%, #dc2626 100%);
             color: #fff;
             border-radius: 16px;
             padding: 24px 28px;
@@ -384,6 +383,105 @@
                 min-height: 260px;
             }
         }
+    /* --- Assessment Modal Design --- */
+:root {
+    --m-bg: rgba(17, 24, 39, 0.98);
+    --m-card: #ffffff;
+    --m-text: #1a1a1a;
+    --m-accent: linear-gradient(135deg, #dc2626, #f97316);
+    --m-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+#assessmentModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--m-bg);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    font-family: "Times New Roman", Times, serif;
+}
+
+.modal-container {
+    background: var(--m-card);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    box-shadow: var(--m-shadow);
+    color: var(--m-text);
+    overflow: hidden;
+}
+
+/* Timer Circle */
+#timer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--m-accent);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+}
+
+.slide h2 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    color: #101828;
+    line-height: 1.3;
+}
+
+/* Radio Button Styling */
+.option-label {
+    display: block;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.option-label:hover {
+    border-color: #f97316;
+    background: #fffcf9;
+}
+
+.option-label input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #dc2626;
+    transform: scale(1.2);
+}
+
+.option-label:has(input:checked) {
+    border-color: #dc2626;
+    background: #fef2f2;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.1);
+}
+
+.modal-footer {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    text-align: left;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
     </style>
 </head>
 <body>
@@ -408,9 +506,6 @@
             </a>
             <a href="<?php echo site_url('login'); ?>" class="nav-item">
                 <span>LOGIN</span>
-            </a>
-            <a href="<?php echo site_url('register'); ?>" class="nav-item btn-register">
-                <span>CREATE AN ACCOUNT</span>
             </a>
             <a href="<?php echo site_url('admission'); ?>" class="nav-item btn-register">
                 <span>ADMISSION</span>

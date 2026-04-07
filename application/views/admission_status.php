@@ -51,21 +51,49 @@
                 <button type="button" onclick='requestAdmission()' id='buttonScore'>Request Assessment Form</button>
             <?php endif; ?>
 
-            <div id="requestedAdmission" style="display:none; margin-top:14px;">
-                <?php if(isset($questions)): ?>
-                <form method="post" action="<?php echo site_url('welcome/submit_assessment'); ?>">
-                    <input type="hidden" name="admission_id" value="<?php echo $admission['id']; ?>">
-                    <?php foreach($questions as $q): ?>
-                        <div class="card" style="padding:14px; margin-bottom:10px;">
-                            <p><strong><?php echo $q['question']; ?></strong></p>
-                            <label><input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_1']; ?>" required> <?php echo $q['choice_1']; ?></label><br>
-                            <label><input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_2']; ?>"> <?php echo $q['choice_2']; ?></label><br>
-                            <label><input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_3']; ?>"> <?php echo $q['choice_3']; ?></label>
-                        </div>
-                    <?php endforeach; ?>
-                    <button type="submit" class="btn-primary">Submit Assessment</button>
-                </form>
-                <?php endif; ?>
+            <?php if(isset($questions)): ?>
+            <?php 
+                shuffle($questions); 
+                $questions = array_slice($questions, 0, 10); // ✅ RANDOM + LIMIT 10
+            ?>
+            <?php endif; ?>
+
+            <div id="assessmentModal">
+                <div class="modal-container">
+                    <div id="timer">10s</div>
+                    
+                    <?php if(isset($questions)): ?>
+                    <form id="assessmentForm" method="post" action="<?php echo site_url('welcome/submit_assessment'); ?>">
+                        <input type="hidden" name="admission_id" value="<?php echo $admission['id']; ?>">
+
+                        <?php foreach($questions as $index => $q): ?>
+                            <div class="slide" style="display:none;">
+                                <span class="metal-chip">Question <?php echo $index + 1; ?></span>
+                                <h2><?php echo $q['question']; ?></h2>
+
+                                <label class="option-label">
+                                    <input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_1']; ?>">
+                                    <?php echo $q['choice_1']; ?>
+                                </label>
+
+                                <label class="option-label">
+                                    <input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_2']; ?>">
+                                    <?php echo $q['choice_2']; ?>
+                                </label>
+
+                                <label class="option-label">
+                                    <input type="radio" name="answer[<?php echo $q['id']; ?>]" value="<?php echo $q['choice_3']; ?>">
+                                    <?php echo $q['choice_3']; ?>
+                                </label>
+                            </div>
+                        <?php endforeach; ?>
+                    </form>
+
+                    <div class="modal-footer">
+                        Progress: <span id="slideCounter">1</span> / <?php echo count($questions); ?>
+                    </div>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <?php if($admission['is_approved'] == 1 && !isset($admission['student_account'])): ?>
@@ -89,9 +117,69 @@
         </div>
     <?php endif; ?>
 </section>
+
 <script>
-    function requestAdmission(){
-        document.getElementById('requestedAdmission').style.display = 'block';
-        document.getElementById('buttonScore').style.display = 'none';
+let currentSlide = 0;
+let slides = [];
+let timer = 10;
+let countdownInterval;
+
+function requestAdmission(){
+    const modal = document.getElementById('assessmentModal');
+    modal.style.display = 'flex';
+
+    document.getElementById('buttonScore').style.display = 'none';
+
+    enterFullscreen();
+
+    slides = document.querySelectorAll('.slide');
+    showSlide(0);
+}
+
+function showSlide(index){
+    clearInterval(countdownInterval);
+
+    if(index >= slides.length){
+        document.getElementById('assessmentForm').submit();
+        return;
     }
+
+    slides.forEach(s => s.style.display = 'none');
+
+    currentSlide = index;
+    slides[index].style.display = 'block';
+
+    // ✅ PROGRESS UPDATE
+    document.getElementById('slideCounter').innerText = index + 1;
+
+    timer = 10;
+    updateTimer();
+
+    countdownInterval = setInterval(() => {
+        timer--;
+        updateTimer();
+
+        if(timer <= 0){
+            showSlide(currentSlide + 1);
+        }
+    }, 1000);
+}
+
+function updateTimer(){
+    document.getElementById('timer').innerText = timer + "s";
+}
+
+function enterFullscreen(){
+    let elem = document.documentElement;
+    if(elem.requestFullscreen){
+        elem.requestFullscreen();
+    }
+}
+
+document.addEventListener("fullscreenchange", function(){
+    if(!document.fullscreenElement){
+        alert("Assessment stopped (Fullscreen exited)");
+        location.reload();
+    }
+});
 </script>

@@ -31,8 +31,11 @@
                     <input id="password" type="password" name="password" placeholder="Enter your password" required>
                 </div>
                 <br>
-                <button type="submit" class="btn-primary">Login</button>
+                <button type="submit" class="btn-primary">Login</button><a href="<?php echo site_url('register'); ?>" class="btn-primary">
+                <span>CREATE AN ACCOUNT</span>
+            </a>
             </form>
+            
         </div>
     </div>
 </section>

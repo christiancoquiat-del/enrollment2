@@ -287,7 +287,7 @@ class Welcome extends CI_Controller {
 					'status'     => 'FAILED'
 				]);
 				$this->session->set_flashdata('message','Invalid email or password');
-				redirect('welcome/home');
+				redirect('welcome/login');
 			}
 		}
 		$this->load->view('header');

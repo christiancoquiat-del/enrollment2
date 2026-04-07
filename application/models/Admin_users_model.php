@@ -22,7 +22,7 @@ class Admin_users_model extends CI_Model {
     }
     
     public function get_all_admissions() {
-        return $this->db->get('admissions')->result();
+        return $this->db->get('admission')->result();
     }
     
     public function get_all_courses() {

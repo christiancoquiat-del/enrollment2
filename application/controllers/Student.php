@@ -567,7 +567,6 @@ class Student extends CI_Controller {
 
             if($existing){
                 echo"<script>
-                    alert('You have an existing FHE for this school year.');
                     window.location.href='fhe_submit';
                 </script>";
             }
@@ -802,5 +801,9 @@ class Student extends CI_Controller {
         $data['logs'] = $this->Activity_log_model->get_logs_by_user($user_id);
         $this->load->view('student/header');
         $this->load->view('student/logs', $data);
+    }
+    public function information_process(){
+        $this->load->view('Student/header');
+        $this->load->view('Student/information_process.php');
     }
 }

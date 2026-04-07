@@ -16,7 +16,7 @@ class Admin extends CI_Controller {
         $data['total_users'] = $this->db->count_all_results('users');
         $data['total_students'] = $this->db->where('role', 'STUDENT')->count_all_results('users');
         $data['total_enrollments'] = $this->db->count_all_results('enrollments');
-        $data['total_courses'] = $this->db->count_all_results('courses');
+        $data['total_courses'] = $this->db->count_all_results('course');
         $data['recent_activities'] = $this->db->order_by('created_at', 'DESC')->limit(5)->get('user_activity_logs')->result();
 
         $data['user'] = $this->session->userdata();
